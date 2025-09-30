@@ -15,6 +15,12 @@
     // and npm install -D @types/node
     "experimentalDecorators": true,
 
+    // Paths
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
     // Other Outputs
     "sourceMap": true,
     "declaration": true,
