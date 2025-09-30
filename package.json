@@ -26,11 +26,17 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsup src/index.ts --dts --format cjs,esm",
+    "commitlint": "commitlint --edit",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
     "lint": "eslint 'src/**/*.ts'",
-    "lint:fix": "eslint 'src/**/*.ts' --fix",
-    "commitlint": "commitlint --edit"
+    "lint:fix": "eslint 'src/**/*.ts' --fix"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "prettier --write",
+      "eslint"
+    ]
   },
   "devDependencies": {
     "@commitlint/cli": "^20.0.0",
